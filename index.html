@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Mai & Abdullah</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle, #48172b, #10090d 80%
+  );
+  color: #ffd1dc;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 420px;
+}
+
+h1, p {
+  color: #ffd1dc;
+}
+
+h1 {
+  font-size: 36px;
+  text-shadow: 0 0 15px #ffb6c188;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+/* Congratulations */
+
+.congrats {
+  direction: ltr;
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 8vw, 38px);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  to {
+    text-shadow: 0 0 25px #ff69b4;
+  }
+}
+
+/* النجوم */
+
+.star {
+  position: fixed;
+  background: #ffd1dc;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  to {
+    opacity: .15;
+    transform: scale(.4);
+  }
+}
+
+/* الظرف البرجاندي */
+
+#envelope {
+  position: relative;
+  display: block;
+  width: 250px;
+  max-width: 90%;
+  height: 165px;
+  margin: 35px auto;
+  padding: 0;
+  background: #800020;
+  border: 1px solid #b75a76;
+  border-radius: 10px;
+  box-shadow: 0 0 35px #ffb6c155;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #a52a4a;
+  clip-path: polygon(
+    0 0, 100% 0, 50% 60%
+  );
+}
+
+/* علامة الجواب */
+
+#seal {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -10%);
+  font-size: 40px;
+  z-index: 2;
+}
+
+#envelope.opening {
+  animation: openEnvelope .8s forwards;
+}
+
+@keyframes openEnvelope {
+  to {
+    transform: scale(.8);
+    opacity: 0;
+  }
+}
+
+/* شاشة التهنئة */
+
+#scene {
+  display: none;
+  animation: appear 1.5s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.frame {
+  padding: 25px 15px;
+  border: 2px solid #ffb6c1;
+  border-radius: 24px;
+  background: #310f1d;
+  box-shadow:
+    0 0 30px #ffb6c144,
+    inset 0 0 20px #ffb6c122;
+}
+
+.names {
+  direction: ltr;
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 8vw, 42px);
+  color: #ffd1dc;
+  animation: glow 2s infinite alternate;
+}
+
+.rings {
+  font-size: 75px;
+  animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+#message {
+  font-size: 18px;
+}
+
+#party {
+  background: #ffb6c1;
+  color: #800020;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #ffb6c155;
+}
+
+/* القلوب والاحتفال */
+
+.spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 3;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh)
+               rotate(360deg);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<section id="start">
+
+  <h1 class="congrats">
+    Congratulations
+  </h1>
+
+  <button id="envelope"
+    onclick="openGift()"
+    aria-label="فتح الجواب">
+
+    <span id="seal">💌</span>
+
+  </button>
+
+  <p>اضغطوا على الجواب 🎀</p>
+
+</section>
+
+<section id="scene">
+
+  <div class="frame">
+
+    <div class="rings">💍</div>
+
+    <p>في يوم مميز جدًا</p>
+
+    <h1 class="names">
+      Mai & Abdullah
+    </h1>
+
+    <h1>مبروك الخطوبة</h1>
+
+    <p id="message">
+      ربنا يتمم لكم على خير،
+      ويكتب لكم السعادة والفرحة
+      طول العمر 🤍
+    </p>
+
+    <button id="party"
+      onclick="celebrate()">
+      احتفلوا معانا 🎉
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<script>
+
+let opened = false;
+
+// إنشاء النجوم
+
+for (let i = 0; i < 80; i++) {
+
+  let star = document.createElement("i");
+
+  star.className = "star";
+
+  let size = 1 + Math.random() * 3;
+
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+
+  star.style.left =
+    Math.random() * 100 + "%";
+
+  star.style.top =
+    Math.random() * 100 + "%";
+
+  star.style.animationDelay =
+    Math.random() * 2 + "s";
+
+  document.body.appendChild(star);
+}
+
+// فتح الجواب
+
+function openGift() {
+
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("envelope")
+    .classList.add("opening");
+
+  setTimeout(function() {
+
+    document.getElementById("start")
+      .style.display = "none";
+
+    document.getElementById("scene")
+      .style.display = "block";
+
+    celebrate();
+
+  }, 800);
+}
+
+// احتفال القلوب والنجوم
+
+function celebrate() {
+
+  let icons = [
+    "🎀", "💗", "✨",
+    "🌸", "🎉", "💕"
+  ];
+
+  for (let i = 0; i < 70; i++) {
+
+    let spark = document.createElement("span");
+
+    spark.className = "spark";
+
+    spark.textContent =
+      icons[i % icons.length];
+
+    spark.style.left =
+      Math.random() * 100 + "%";
+
+    spark.style.top = "-40px";
+
+    spark.style.fontSize =
+      15 + Math.random() * 22 + "px";
+
+    spark.style.animationDuration =
+      2 + Math.random() * 2 + "s";
+
+    document.body.appendChild(spark);
+
+    setTimeout(function() {
+      spark.remove();
+    }, 4000);
+  }
+}
+
+</script>
+</body>
+</html>
